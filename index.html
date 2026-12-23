@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mir Ali Bazaar | میر علی بازار</title>
+<style>
+:root{--green:#145c43;--gold:#e9b949;--cream:#f7f5ef;--ink:#1e2924}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink)}
+header{background:var(--green);color:white;padding:22px 16px}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:26px;margin:0 0 6px}header p{margin:0;color:#e5eee9}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+button,.tab{border:0;border-radius:9px;padding:11px 15px;font-weight:bold;cursor:pointer}
+.tab{background:#ffffff20;color:white}.tab.active{background:var(--gold);color:#30240b}
+main{padding:24px 0}.hero{background:white;border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 4px 18px #102b1c0c}
+.hero h2{margin:0 0 8px;color:var(--green)}.muted{color:#65736c;font-size:14px;line-height:1.7}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+input,select{padding:12px;border:1px solid #d7ded9;border-radius:9px;font:inherit;background:white;min-width:0}
+#search{flex:1;min-width:180px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.product{background:white;border-radius:13px;padding:15px;border:1px solid #e8ece8}
+.pic{height:105px;border-radius:10px;background:#edf3ef;display:grid;place-items:center;font-size:38px;margin-bottom:12px}
+.product h3{font-size:17px;margin:0 0 6px}.price{color:var(--green);font-weight:bold;margin:8px 0}
+.primary{background:var(--green);color:white}.secondary{background:#e8eee9;color:var(--green)}
+.panel{background:white;padding:18px;border-radius:14px;margin-top:18px}
+.rowline{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #edf0ed;padding:10px 0}
+.hidden{display:none}.notice{background:#fff6dc;padding:12px;border-radius:10px;color:#624a0b;font-size:13px;line-height:1.7}
+footer{text-align:center;padding:25px;color:#65736c;font-size:13px}
+@media(max-width:520px){h1{font-size:22px}.top{align-items:flex-start}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product{padding:11px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div><h1>میر علی بازار</h1><p>Mir Ali Bazaar — ہر روز کی ضروریات، ایک ہی جگہ</p></div><strong>🛍️</strong></div>
+ <nav><button class="tab active" data-section="general">جنرل اسٹور</button><button class="tab" data-section="cloth">میر علی کلاتھ ہاؤس</button><button class="tab" data-section="cart">میری ٹوکری (<span id="count">0</span>)</button></nav>
+</div></header>
+<main class="wrap">
+ <section class="hero"><h2 id="sectionTitle">جنرل اسٹور</h2><p class="muted">خوش آمدید! اپنی ضرورت کی چیز منتخب کریں۔ قیمتیں فی الحال نمونے کے لیے ہیں؛ اصل قیمتیں دکان کے مالک شامل کرے گا۔</p></section>
+ <section id="catalog">
+  <div class="toolbar"><input id="search" placeholder="سامان تلاش کریں..."><select id="category"><option value="all">تمام اقسام</option><option>گھریلو سامان</option><option>ذاتی استعمال</option><option>مردانہ کپڑا</option><option>زنانہ کپڑا</option></select></div>
+  <div class="grid" id="products"></div>
+ </section>
+ <section id="cart" class="panel hidden"><h2>آپ کی ٹوکری</h2><div id="cartItems"></div><div class="rowline"><strong>کل رقم</strong><strong id="total">0 روپے</strong></div>
+ <p class="muted">یہ ابتدائی نمونہ ہے۔ آرڈر ابھی کسی سرور یا دکان کو نہیں بھیجا جاتا۔</p>
+ <button class="secondary" id="clearCart">ٹوکری خالی کریں</button></section>
+ <section class="panel"><h3>اہم اطلاع</h3><div class="notice">یہ ویب سائٹ کا ابتدائی ڈیزائن اور فرنٹ اینڈ نمونہ ہے۔ آن لائن آرڈر، مالک کا محفوظ لاگ اِن، حقیقی اسٹاک، کپڑے کے تھان/میٹر کا حساب اور ادائیگیوں کا ریکارڈ اگلے مراحل میں بیک اینڈ اور ڈیٹابیس کے ساتھ بنانا ہوگا۔</div></section>
+</main>
+<footer>Mir Ali Bazaar · میر علی، وزیرستان</footer>
+<script>
+const items = [
+ {id:1,section:'general',name:'شیمپو',cat:'ذاتی استعمال',price:450,emoji:'🧴'},
+ {id:2,section:'general',name:'صابن',cat:'ذاتی استعمال',price:120,emoji:'🧼'},
+ {id:3,section:'general',name:'چائے',cat:'گھریلو سامان',price:650,emoji:'🍵'},
+ {id:4,section:'general',name:'چینی',cat:'گھریلو سامان',price:160,emoji:'🛍️'},
+ {id:5,section:'cloth',name:'مردانہ کپڑا',cat:'مردانہ کپڑا',price:900,emoji:'👔'},
+ {id:6,section:'cloth',name:'زنانہ کپڑا',cat:'زنانہ کپڑا',price:1200,emoji:'🧵'}
+];
+let section='general', cart=[];
+const products=document.getElementById('products');
+function render(){
+ const q=document.getElementById('search').value.trim();
+ const cat=document.getElementById('category').value;
+ const filtered=items.filter(x=>x.section===section&&(x.name.includes(q)||!q)&&(cat==='all'||x.cat===cat));
+ products.innerHTML=filtered.map(x=>`<article class="product"><div class="pic">${x.emoji}</div><h3>${x.name}</h3><div class="muted">${x.cat}</div><div class="price">${x.price.toLocaleString('en-US')} روپے</div><button class="primary" onclick="add(${x.id})">ٹوکری میں شامل کریں</button></article>`).join('')||'<p>اس تلاش میں کوئی سامان نہیں ملا۔</p>';
+ document.getElementById('count').textContent=cart.reduce((s,x)=>s+x.qty,0);
+}
+function add(id){let x=cart.find(a=>a.id===id);if(x)x.qty++;else cart.push({id,qty:1});render();renderCart()}
+function renderCart(){let el=document.getElementById('cartItems');el.innerHTML=cart.map(c=>{let p=items.find(x=>x.id===c.id);return `<div class="rowline"><span>${p.name} × ${c.qty}</span><strong>${(p.price*c.qty).toLocaleString('en-US')} روپے</strong></div>`}).join('')||'<p class="muted">آپ کی ٹوکری خالی ہے۔</p>';document.getElementById('total').textContent=cart.reduce((s,c)=>s+items.find(x=>x.id===c.id).price*c.qty,0).toLocaleString('en-US')+' روپے'}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));b.classList.add('active');section=b.dataset.section;let isCart=section==='cart';document.getElementById('catalog').classList.toggle('hidden',isCart);document.getElementById('cart').classList.toggle('hidden',!isCart);document.getElementById('sectionTitle').textContent=section==='general'?'جنرل اسٹور':section==='cloth'?'میر علی کلاتھ ہاؤس':'میری ٹوکری';document.getElementById('category').value='all';render()}));
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('category').addEventListener('change',render);
+document.getElementById('clearCart').addEventListener('click',()=>{cart=[];render();renderCart()});
+render();renderCart();
+</script>
+</body></html>
